@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM – Aéromax 6 | BTS Technico-Commercial | Thermor</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --red: #C8102E;
+  --red-dark: #9e0c24;
+  --red-glow: rgba(200,16,46,0.15);
+  --dark: #111318;
+  --card: #1a1d24;
+  --card2: #20232c;
+  --border: rgba(255,255,255,0.07);
+  --muted: #6b7280;
+  --light: #e5e7eb;
+  --white: #ffffff;
+  --green: #22c55e;
+  --green-bg: rgba(34,197,94,0.12);
+  --wrong-bg: rgba(200,16,46,0.1);
+  --gold: #f59e0b;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--dark);
+  color: var(--light);
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #0d0f14 0%, #161920 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--red);
+}
+.header::after {
+  content: '';
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,16,46,0.08);
+  pointer-events: none;
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 24px 24px;
+  position: relative;
+  z-index: 1;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.logo-mark {
+  width: 36px; height: 36px;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 20px; height: 20px; }
+.brand-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.header-divider { width: 1px; height: 24px; background: rgba(255,255,255,0.15); }
+.header-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.header-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+.header-title span { color: var(--red); }
+
+.header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.chip-red { background: rgba(200,16,46,0.2); color: #ff6b7a; border: 1px solid rgba(200,16,46,0.3); }
+.chip-gray { background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid var(--border); }
+.chip-gold { background: rgba(245,158,11,0.15); color: var(--gold); border: 1px solid rgba(245,158,11,0.25); }
+
+/* ── PROGRESS BAR ── */
+.progress-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(17,19,24,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.progress-label { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 1px; white-space: nowrap; }
+.progress-bar-bg {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+.progress-count {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+/* ── MAIN ── */
+.main { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+
+/* ── QUESTION CARD ── */
+.q-block {
+  margin-bottom: 28px;
+  animation: fadeUp 0.4s ease both;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(16px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.q-card.answered { border-color: rgba(255,255,255,0.1); }
+
+.q-header {
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.q-num {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--white);
+}
+.q-meta { flex: 1; }
+.q-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+.q-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.45;
+}
+
+/* ── OPTIONS ── */
+.q-options {
+  padding: 14px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+.opt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.opt:hover:not(.locked) { border-color: rgba(200,16,46,0.4); background: rgba(200,16,46,0.06); }
+.opt:hover:not(.locked)::before { opacity: 0.04; }
+
+.opt-letter {
+  flex-shrink: 0;
+  width: 24px; height: 24px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: all 0.18s;
+  flex-shrink: 0;
+}
+.opt-text {
+  font-size: 13.5px;
+  color: #d1d5db;
+  line-height: 1.45;
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+/* Selected state */
+.opt.selected {
+  border-color: rgba(200,16,46,0.5);
+  background: rgba(200,16,46,0.08);
+}
+.opt.selected .opt-letter {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+.opt.selected .opt-text { color: var(--white); }
+
+/* Correct state */
+.opt.correct {
+  border-color: rgba(34,197,94,0.4);
+  background: var(--green-bg);
+}
+.opt.correct .opt-letter {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+.opt.correct .opt-text { color: #bbf7d0; }
+
+/* Wrong state */
+.opt.wrong {
+  border-color: rgba(200,16,46,0.4);
+  background: var(--wrong-bg);
+}
+.opt.wrong .opt-letter {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+.opt.wrong .opt-text { color: #fca5a5; text-decoration: line-through; }
+
+/* Revealed correct */
+.opt.reveal-correct {
+  border-color: rgba(34,197,94,0.25);
+  background: rgba(34,197,94,0.05);
+}
+.opt.reveal-correct .opt-letter {
+  border-color: var(--green);
+  color: var(--green);
+}
+.opt.reveal-correct .opt-text { color: #86efac; }
+
+/* ── EXPLICATION ── */
+.q-explication {
+  margin: 0 22px 18px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--green);
+  background: rgba(34,197,94,0.06);
+  border-radius: 0 3px 3px 0;
+  display: none;
+}
+.q-explication.show { display: block; animation: fadeUp 0.3s ease; }
+.q-explication.wrong-exp { border-left-color: var(--red); background: rgba(200,16,46,0.06); }
+.exp-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 5px;
+}
+.exp-label.wrong-lbl { color: #f87171; }
+.exp-text {
+  font-size: 12.5px;
+  color: #9ca3af;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.exp-text strong { color: var(--light); font-weight: 600; }
+
+/* ── VALIDATE BTN ── */
+.q-footer {
+  padding: 0 22px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.btn-validate {
+  padding: 9px 22px;
+  background: var(--red);
+  border: none;
+  color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.15s;
+  display: flex; align-items: center; gap: 6px;
+}
+.btn-validate:hover { background: var(--red-dark); }
+.btn-validate:disabled { background: #2d3139; color: var(--muted); cursor: default; }
+
+/* ── SECTION DIVIDERS ── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 36px 0 20px;
+}
+.div-line { flex: 1; height: 1px; background: var(--border); }
+.div-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* ── SCORE PANEL ── */
+.score-panel {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 40px;
+}
+.score-panel.visible { display: block; animation: fadeUp 0.5s ease; }
+.score-top {
+  background: linear-gradient(135deg, #161920, #1a1d24);
+  padding: 32px 32px 28px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.score-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(200,16,46,0.1), transparent);
+}
+.score-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  position: relative;
+}
+.score-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--white);
+  position: relative;
+}
+.score-number .score-denom { font-size: 32px; color: var(--muted); }
+.score-mention {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-top: 8px;
+  position: relative;
+}
+.score-mention strong { font-weight: 700; }
+
+.score-breakdown {
+  padding: 24px 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.score-stat {
+  background: var(--card);
+  padding: 18px;
+  text-align: center;
+}
+.score-stat-n {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+}
+.score-stat-n.green { color: var(--green); }
+.score-stat-n.red { color: var(--red); }
+.score-stat-n.gold { color: var(--gold); }
+.score-stat-l {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.score-corrige {
+  padding: 24px 32px;
+}
+.corrige-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.corrige-title::after { content: ''; flex:1; height:1px; background: var(--border); }
+
+.corrige-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.corrige-item {
+  padding: 10px 12px;
+  border-radius: 3px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--border);
+}
+.corrige-item.c-right { background: var(--green-bg); border-color: rgba(34,197,94,0.2); }
+.corrige-item.c-wrong { background: var(--wrong-bg); border-color: rgba(200,16,46,0.2); }
+.ci-q {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ci-info { flex: 1; }
+.ci-ans {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.3;
+}
+.ci-icon { font-size: 13px; flex-shrink: 0; }
+
+.btn-restart {
+  display: block;
+  margin: 20px auto 0;
+  padding: 12px 32px;
+  background: transparent;
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.btn-restart:hover { background: var(--red); color: var(--white); }
+
+/* Dots indicator */
+.dot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 1px;
+  background: rgba(255,255,255,0.1);
+  transition: background 0.3s;
+}
+.dot.answered-dot { background: var(--red); }
+.dot.correct-dot { background: var(--green); }
+.dot.wrong-dot { background: rgba(200,16,46,0.6); }
+
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8 2 5 5.5 5 9c0 4 4 8 7 11 3-3 7-7 7-11 0-3.5-3-7-7-7z" fill="white" opacity="0.9"/><circle cx="12" cy="9" r="2.5" fill="#C8102E"/></svg>
+      </div>
+      <span class="brand-name">Thermor</span>
+      <div class="header-divider"></div>
+      <span class="header-label">Ressource pédagogique</span>
+    </div>
+    <div class="header-title">QCM — Chauffe-eau <span>Aéromax 6</span></div>
+    <div class="header-meta">
+      <span class="chip chip-red">BTS Technico-Commercial</span>
+      <span class="chip chip-gray">12 questions</span>
+      <span class="chip chip-gray">4 réponses / question</span>
+      <span class="chip chip-gold">Corrigé interactif</span>
+    </div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <span class="progress-label">Progression</span>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <span class="progress-count" id="progressCount">0 / 12</span>
+  <div class="dot-grid" id="dotGrid"></div>
+</div>
+
+<main class="main" id="qcmMain">
+
+  <!-- ══ SECTION 1 ══ -->
+  <div class="section-divider"><div class="div-line"></div><div class="div-label">Fonctionnement &amp; Technique</div><div class="div-line"></div></div>
+
+  <!-- Q1 -->
+  <div class="q-block" style="animation-delay:0.05s">
+    <div class="q-card" id="card-1">
+      <div class="q-header">
+        <div class="q-num">1</div>
+        <div class="q-meta">
+          <div class="q-tag">Fonctionnement · Pompe à chaleur</div>
+          <div class="q-text">Quel est le principe de fonctionnement d'un chauffe-eau thermodynamique comme l'Aéromax 6 ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-1">
+        <div class="opt" onclick="selectOpt(1,'A')"><div class="opt-letter">A</div><div class="opt-text">Il chauffe l'eau grâce à une résistance électrique classique, comme un chauffe-eau traditionnel.</div></div>
+        <div class="opt" onclick="selectOpt(1,'B')"><div class="opt-letter">B</div><div class="opt-text">Il capte les calories présentes dans l'air ambiant via une pompe à chaleur, puis les transfère à l'eau du ballon.</div></div>
+        <div class="opt" onclick="selectOpt(1,'C')"><div class="opt-letter">C</div><div class="opt-text">Il utilise l'énergie solaire photovoltaïque pour alimenter une résistance immergée dans le ballon.</div></div>
+        <div class="opt" onclick="selectOpt(1,'D')"><div class="opt-letter">D</div><div class="opt-text">Il récupère la chaleur des eaux usées pour préchauffer l'eau froide du réseau.</div></div>
+      </div>
+      <div class="q-explication" id="exp-1">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">Le chauffe-eau thermodynamique fonctionne comme un réfrigérateur inversé : un <strong>compresseur, un évaporateur et un condenseur</strong> forment le circuit frigorifique. L'évaporateur capte les calories de l'air ambiant (même par temps froid jusqu'à –5°C), le compresseur monte en température ce fluide frigorigène (R290), puis le condenseur cède cette chaleur à l'eau du ballon. La résistance électrique n'est qu'un appoint d'urgence (mode Boost).</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-1" onclick="validate(1,'B')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-block" style="animation-delay:0.1s">
+    <div class="q-card" id="card-2">
+      <div class="q-header">
+        <div class="q-num">2</div>
+        <div class="q-meta">
+          <div class="q-tag">Fonctionnement · COP</div>
+          <div class="q-text">Le COP (Coefficient de Performance) de l'Aéromax 6 est de 3,40 à 15°C. Concrètement, qu'est-ce que cela signifie ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-2">
+        <div class="opt" onclick="selectOpt(2,'A')"><div class="opt-letter">A</div><div class="opt-text">L'appareil consomme 3,40 kWh pour produire 1 kWh d'énergie thermique.</div></div>
+        <div class="opt" onclick="selectOpt(2,'B')"><div class="opt-letter">B</div><div class="opt-text">L'appareil produit 3,40 kWh d'énergie thermique pour 1 kWh d'électricité consommée.</div></div>
+        <div class="opt" onclick="selectOpt(2,'C')"><div class="opt-letter">C</div><div class="opt-text">L'appareil a un rendement de 34 % par rapport à une résistance classique.</div></div>
+        <div class="opt" onclick="selectOpt(2,'D')"><div class="opt-letter">D</div><div class="opt-text">L'appareil atteint 3,40°C de différence de température entre l'entrée et la sortie d'air.</div></div>
+      </div>
+      <div class="q-explication" id="exp-2">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">Le COP est le rapport entre l'<strong>énergie thermique produite</strong> et l'<strong>énergie électrique consommée</strong>. Un COP de 3,40 signifie que pour 1 kWh d'électricité payée, l'appareil produit <strong>3,40 kWh de chaleur</strong>. Les 2,40 kWh supplémentaires proviennent gratuitement de l'air ambiant. C'est l'argument économique central : le coût au kWh thermique est divisé par 3,4.</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-2" onclick="validate(2,'B')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-block" style="animation-delay:0.15s">
+    <div class="q-card" id="card-3">
+      <div class="q-header">
+        <div class="q-num">3</div>
+        <div class="q-meta">
+          <div class="q-tag">Technique · Fluide frigorigène</div>
+          <div class="q-text">Quel est le fluide frigorigène utilisé dans l'Aéromax 6, et quel est son avantage environnemental principal ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-3">
+        <div class="opt" onclick="selectOpt(3,'A')"><div class="opt-letter">A</div><div class="opt-text">R410A — très efficace énergétiquement et sans impact sur la couche d'ozone.</div></div>
+        <div class="opt" onclick="selectOpt(3,'B')"><div class="opt-letter">B</div><div class="opt-text">R32 — fluide de nouvelle génération à faible potentiel de réchauffement climatique (GWP = 675).</div></div>
+        <div class="opt" onclick="selectOpt(3,'C')"><div class="opt-letter">C</div><div class="opt-text">R290 (propane) — fluide naturel à très faible impact climatique (GWP = 3), non toxique.</div></div>
+        <div class="opt" onclick="selectOpt(3,'D')"><div class="opt-letter">D</div><div class="opt-text">R134a — fluide standard utilisé dans la majorité des appareils domestiques.</div></div>
+      </div>
+      <div class="q-explication" id="exp-3">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">L'Aéromax 6 utilise le <strong>R290 (propane naturel)</strong>, avec un GWP (Global Warming Potential) de seulement <strong>3</strong>, contre 675 pour le R32 et 2088 pour le R410A. C'est un argument écologique fort pour le client soucieux de son empreinte carbone, et un avantage réglementaire face aux futures restrictions sur les fluides HFC à fort GWP (règlement F-Gas européen).</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-3" onclick="validate(3,'C')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-block" style="animation-delay:0.2s">
+    <div class="q-card" id="card-4">
+      <div class="q-header">
+        <div class="q-num">4</div>
+        <div class="q-meta">
+          <div class="q-tag">Technique · Installation</div>
+          <div class="q-text">Quelle est la contrainte minimale d'installation de l'Aéromax 6 concernant le volume de la pièce ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-4">
+        <div class="opt" onclick="selectOpt(4,'A')"><div class="opt-letter">A</div><div class="opt-text">La pièce doit faire au minimum 5 m² de surface au sol, aucune contrainte de volume.</div></div>
+        <div class="opt" onclick="selectOpt(4,'B')"><div class="opt-letter">B</div><div class="opt-text">La pièce doit avoir un volume minimum de 20 m³ (ex. : garage ou buanderie hors gel).</div></div>
+        <div class="opt" onclick="selectOpt(4,'C')"><div class="opt-letter">C</div><div class="opt-text">La pièce doit faire au moins 10 m³, être chauffée et bien ventilée.</div></div>
+        <div class="opt" onclick="selectOpt(4,'D')"><div class="opt-letter">D</div><div class="opt-text">L'appareil peut s'installer dans n'importe quelle pièce dès lors que la température reste positive.</div></div>
+      </div>
+      <div class="q-explication" id="exp-4">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">L'Aéromax 6 prélève de la chaleur dans l'air ambiant et l'évacue donc en air refroidi. Un volume de <strong>20 m³ minimum</strong> est requis pour éviter que l'air ne se refroidisse trop vite, ce qui dégraderait le COP. La pièce doit être hors gel (non chauffée acceptable) — typiquement un garage, une buanderie ou un cellier. Si la pièce est trop petite, on utilise les bouches de gainage pour puiser l'air d'une pièce adjacente ou de l'extérieur.</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-4" onclick="validate(4,'B')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 2 ══ -->
+  <div class="section-divider"><div class="div-line"></div><div class="div-label">Performances énergétiques &amp; Rentabilité</div><div class="div-line"></div></div>
+
+  <!-- Q5 -->
+  <div class="q-block" style="animation-delay:0.25s">
+    <div class="q-card" id="card-5">
+      <div class="q-header">
+        <div class="q-num">5</div>
+        <div class="q-meta">
+          <div class="q-tag">Énergie · Économies</div>
+          <div class="q-text">Un foyer consomme 2 500 kWh/an pour son eau chaude sanitaire avec un chauffe-eau électrique classique (rendement ~100 %). En passant à l'Aéromax 6 (COP 3,40), quelle consommation électrique annuelle approximative peut-on espérer ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-5">
+        <div class="opt" onclick="selectOpt(5,'A')"><div class="opt-letter">A</div><div class="opt-text">Environ 2 000 kWh/an — soit une réduction de 20 %.</div></div>
+        <div class="opt" onclick="selectOpt(5,'B')"><div class="opt-letter">B</div><div class="opt-text">Environ 1 500 kWh/an — soit une réduction de 40 %.</div></div>
+        <div class="opt" onclick="selectOpt(5,'C')"><div class="opt-letter">C</div><div class="opt-text">Environ 735 kWh/an — soit une réduction de ~70 %.</div></div>
+        <div class="opt" onclick="selectOpt(5,'D')"><div class="opt-letter">D</div><div class="opt-text">Environ 400 kWh/an — soit une réduction de 84 %.</div></div>
+      </div>
+      <div class="q-explication" id="exp-5">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">Calcul : <strong>2 500 kWh ÷ COP 3,40 ≈ 735 kWh/an</strong>. La réduction est d'environ 70 % (Thermor communique jusqu'à 75 %, ce qui correspond à un COP moyen légèrement supérieur sur l'année selon les conditions climatiques). À 0,25 €/kWh, l'économie annuelle est d'environ <strong>(2 500 – 735) × 0,25 ≈ 441 €/an</strong>, ce qui est un argument commercial puissant.</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-5" onclick="validate(5,'C')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-block" style="animation-delay:0.3s">
+    <div class="q-card" id="card-6">
+      <div class="q-header">
+        <div class="q-num">6</div>
+        <div class="q-meta">
+          <div class="q-tag">Rentabilité · Aides financières</div>
+          <div class="q-text">Parmi les dispositifs d'aide suivants, lequel est spécifiquement dédié au remplacement d'un chauffe-eau par un appareil thermodynamique, avec le numéro de fiche BAR-TH-148 ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-6">
+        <div class="opt" onclick="selectOpt(6,'A')"><div class="opt-letter">A</div><div class="opt-text">MaPrimeRénov' — aide directe de l'État versée après travaux.</div></div>
+        <div class="opt" onclick="selectOpt(6,'B')"><div class="opt-letter">B</div><div class="opt-text">Les Certificats d'Économies d'Énergie (CEE) — obligation faite aux fournisseurs d'énergie de financer des économies.</div></div>
+        <div class="opt" onclick="selectOpt(6,'C')"><div class="opt-letter">C</div><div class="opt-text">L'Éco-PTZ — prêt à taux zéro pour financer des rénovations énergétiques.</div></div>
+        <div class="opt" onclick="selectOpt(6,'D')"><div class="opt-letter">D</div><div class="opt-text">La TVA à 5,5 % — taux réduit pour les travaux d'amélioration énergétique.</div></div>
+      </div>
+      <div class="q-explication" id="exp-6">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">La fiche <strong>BAR-TH-148</strong> est une fiche CEE (Certificats d'Économies d'Énergie) spécifique au <em>chauffe-eau thermodynamique à accumulation</em>. Les CEE sont des primes versées par les obligés (fournisseurs d'énergie comme EDF, TotalEnergies…) pour financer des travaux d'économies d'énergie. MaPrimeRénov', l'Éco-PTZ et la TVA réduite existent aussi mais ne portent pas ce numéro de fiche spécifique.</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-6" onclick="validate(6,'B')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-block" style="animation-delay:0.35s">
+    <div class="q-card" id="card-7">
+      <div class="q-header">
+        <div class="q-num">7</div>
+        <div class="q-meta">
+          <div class="q-tag">Rentabilité · Retour sur investissement</div>
+          <div class="q-text">Un client hésite à investir dans l'Aéromax 6 (prix moyen installé ~2 500 €) par rapport à un chauffe-eau électrique classique (~800 € installé). Avec une économie annuelle de 440 €, quel est le temps de retour sur investissement du surcoût (1 700 €) ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-7">
+        <div class="opt" onclick="selectOpt(7,'A')"><div class="opt-letter">A</div><div class="opt-text">Environ 1 à 2 ans.</div></div>
+        <div class="opt" onclick="selectOpt(7,'B')"><div class="opt-letter">B</div><div class="opt-text">Environ 4 ans (et moins en comptant les aides CEE/MaPrimeRénov').</div></div>
+        <div class="opt" onclick="selectOpt(7,'C')"><div class="opt-letter">C</div><div class="opt-text">Environ 8 à 10 ans.</div></div>
+        <div class="opt" onclick="selectOpt(7,'D')"><div class="opt-letter">D</div><div class="opt-text">Le ROI dépasse la durée de vie de l'appareil, l'investissement n'est pas rentable.</div></div>
+      </div>
+      <div class="q-explication" id="exp-7">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">Calcul brut : <strong>1 700 € ÷ 440 €/an ≈ 3,9 ans</strong>, arrondi à <strong>~4 ans</strong>. Après déduction des aides (CEE + MaPrimeRénov'), le surcoût réel peut être réduit à 700–900 €, ce qui ramène le retour à <strong>moins de 2 ans</strong>. Sur une durée de vie de 15 ans, le client réalise ainsi plusieurs milliers d'euros d'économies nettes — argument clé pour lever l'objection prix.</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-7" onclick="validate(7,'B')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 3 ══ -->
+  <div class="section-divider"><div class="div-line"></div><div class="div-label">Arguments commerciaux &amp; Connectivité</div><div class="div-line"></div></div>
+
+  <!-- Q8 -->
+  <div class="q-block" style="animation-delay:0.4s">
+    <div class="q-card" id="card-8">
+      <div class="q-header">
+        <div class="q-num">8</div>
+        <div class="q-meta">
+          <div class="q-tag">Commercial · Connectivité</div>
+          <div class="q-text">Quelle application mobile permet de piloter l'Aéromax 6 à distance, et quelle fonctionnalité est particulièrement valorisée pour les clients équipés de panneaux solaires ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-8">
+        <div class="opt" onclick="selectOpt(8,'A')"><div class="opt-letter">A</div><div class="opt-text">App Home+ Control — synchronisation avec les heures creuses EDF uniquement.</div></div>
+        <div class="opt" onclick="selectOpt(8,'B')"><div class="opt-letter">B</div><div class="opt-text">App Cozytouch — optimisation de l'autoconsommation photovoltaïque grâce à la compatibilité SmartGrid Ready.</div></div>
+        <div class="opt" onclick="selectOpt(8,'C')"><div class="opt-letter">C</div><div class="opt-text">App Tado° — régulation automatique en fonction de la météo locale et du tarif dynamique.</div></div>
+        <div class="opt" onclick="selectOpt(8,'D')"><div class="opt-letter">D</div><div class="opt-text">App Somfy TaHoma — intégration dans les scénarios domotique de la maison connectée.</div></div>
+      </div>
+      <div class="q-explication" id="exp-8">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">L'Aéromax 6 est nativement connecté via WiFi à l'application <strong>Cozytouch</strong> de Thermor (sans passerelle). La fonctionnalité <strong>SmartGrid Ready</strong> est l'argument différenciateur pour les clients photovoltaïques : l'appareil détecte les surplus solaires et lance automatiquement la chauffe pour maximiser l'autoconsommation, réduisant davantage la facture. C'est un argument de vente fort dans le contexte du développement des EnR chez les particuliers.</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-8" onclick="validate(8,'B')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-block" style="animation-delay:0.45s">
+    <div class="q-card" id="card-9">
+      <div class="q-header">
+        <div class="q-num">9</div>
+        <div class="q-meta">
+          <div class="q-tag">Commercial · Positionnement produit</div>
+          <div class="q-text">Quel est le profil de foyer cible principal pour le chauffe-eau Aéromax 6 200 L sur socle ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-9">
+        <div class="opt" onclick="selectOpt(9,'A')"><div class="opt-letter">A</div><div class="opt-text">Studio ou T2 pour une personne seule avec une faible consommation d'eau chaude.</div></div>
+        <div class="opt" onclick="selectOpt(9,'B')"><div class="opt-letter">B</div><div class="opt-text">Foyer de 3 à 5 personnes disposant d'un garage, d'une buanderie ou d'un cellier non chauffé.</div></div>
+        <div class="opt" onclick="selectOpt(9,'C')"><div class="opt-letter">C</div><div class="opt-text">Collectif d'immeuble avec un local technique commun en sous-sol.</div></div>
+        <div class="opt" onclick="selectOpt(9,'D')"><div class="opt-letter">D</div><div class="opt-text">Résidence secondaire peu fréquentée avec des besoins ponctuels en eau chaude.</div></div>
+      </div>
+      <div class="q-explication" id="exp-9">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">La capacité de <strong>200 L</strong> est dimensionnée pour <strong>3 à 5 personnes</strong>. La contrainte d'installation (20 m³ minimum, local hors gel) oriente vers des maisons individuelles disposant d'un <strong>garage, buanderie ou cellier</strong>. C'est aussi la cible prioritaire pour le remplacement de chauffe-eau électriques vieillissants dans le cadre d'une rénovation énergétique. Le technico-commercial doit qualifier ces deux critères dès le début de l'entretien.</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-9" onclick="validate(9,'B')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 4 ══ -->
+  <div class="section-divider"><div class="div-line"></div><div class="div-label">Traitement des objections</div><div class="div-line"></div></div>
+
+  <!-- Q10 -->
+  <div class="q-block" style="animation-delay:0.5s">
+    <div class="q-card" id="card-10">
+      <div class="q-header">
+        <div class="q-num">10</div>
+        <div class="q-meta">
+          <div class="q-tag">Objection · Bruit</div>
+          <div class="q-text">Un client objecte : "Je ne veux pas d'un appareil bruyant dans mon garage." Quelle est la réponse commerciale la plus pertinente pour l'Aéromax 6 ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-10">
+        <div class="opt" onclick="selectOpt(10,'A')"><div class="opt-letter">A</div><div class="opt-text">"C'est vrai, les chauffe-eau thermodynamiques sont un peu plus bruyants, mais les économies compensent largement."</div></div>
+        <div class="opt" onclick="selectOpt(10,'B')"><div class="opt-letter">B</div><div class="opt-text">"L'Aéromax 6 émet 47 dB(A), soit le niveau sonore d'une conversation normale. Son moteur est de plus en marche uniquement quelques heures par jour, programmables la nuit si souhaité."</div></div>
+        <div class="opt" onclick="selectOpt(10,'C')"><div class="opt-letter">C</div><div class="opt-text">"Je vous conseille alors le modèle mural, qui est légèrement plus silencieux et s'adapte mieux à un garage."</div></div>
+        <div class="opt" onclick="selectOpt(10,'D')"><div class="opt-letter">D</div><div class="opt-text">"Aucun souci, l'appareil s'installe dans le garage et vous ne l'entendrez pas depuis la maison."</div></div>
+      </div>
+      <div class="q-explication" id="exp-10">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">La réponse B est la seule qui <strong>valorise le chiffre précis</strong> (47 dB(A)) en le contextualisant (conversation normale ≈ 50 dB). La méthode CAB (Caractéristique → Avantage → Bénéfice) consiste ici à rassurer avec des données factuelles, puis à proposer la programmation nocturne comme solution. La réponse A concède une faiblesse sans données, la C oriente vers un autre produit inutilement, la D minimise sans preuve.</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-10" onclick="validate(10,'B')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-block" style="animation-delay:0.55s">
+    <div class="q-card" id="card-11">
+      <div class="q-header">
+        <div class="q-num">11</div>
+        <div class="q-meta">
+          <div class="q-tag">Objection · Prix</div>
+          <div class="q-text">Un client dit : "C'est trop cher, mon installateur me propose un chauffe-eau électrique à 800 €." Parmi ces réponses, laquelle utilise correctement la technique du coût global (TCO) ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-11">
+        <div class="opt" onclick="selectOpt(11,'A')"><div class="opt-letter">A</div><div class="opt-text">"Je comprends, mais notre appareil est de bien meilleure qualité et durera plus longtemps."</div></div>
+        <div class="opt" onclick="selectOpt(11,'B')"><div class="opt-letter">B</div><div class="opt-text">"Nous pouvons vous faire une remise si vous commandez avant la fin du mois."</div></div>
+        <div class="opt" onclick="selectOpt(11,'C')"><div class="opt-letter">C</div><div class="opt-text">"Sur 10 ans, l'Aéromax 6 vous coûte 2 500 € + 735 kWh × 0,25 € × 10 = 4 338 €, contre 800 € + 2 500 kWh × 0,25 € × 10 = 7 050 € pour l'électrique. Soit 2 712 € d'économies nettes."</div></div>
+        <div class="opt" onclick="selectOpt(11,'D')"><div class="opt-letter">D</div><div class="opt-text">"Le prix s'explique par les coûts de fabrication en France, qui garantissent une qualité supérieure."</div></div>
+      </div>
+      <div class="q-explication" id="exp-11">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">La technique du <strong>coût global (TCO)</strong> consiste à comparer non pas le prix d'achat mais le <strong>coût total sur la durée de vie</strong> (achat + fonctionnement + maintenance). La réponse C chiffre précisément l'écart sur 10 ans : <strong>+2 712 € en faveur de l'Aéromax 6</strong>. Ce calcul concret et transparent est bien plus convaincant qu'une promesse de qualité abstraite ou une remise commerciale qui dévalue le produit.</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-11" onclick="validate(11,'C')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-block" style="animation-delay:0.6s">
+    <div class="q-card" id="card-12">
+      <div class="q-header">
+        <div class="q-num">12</div>
+        <div class="q-meta">
+          <div class="q-tag">Objection · Performance hivernale</div>
+          <div class="q-text">Un prospect affirme : "Ces appareils ne fonctionnent pas l'hiver quand il fait froid." Quelle affirmation est correcte pour réfuter cette objection ?</div>
+        </div>
+      </div>
+      <div class="q-options" id="opts-12">
+        <div class="opt" onclick="selectOpt(12,'A')"><div class="opt-letter">A</div><div class="opt-text">L'Aéromax 6 fonctionne uniquement au-dessus de 5°C ; en dessous, il bascule automatiquement sur résistance électrique.</div></div>
+        <div class="opt" onclick="selectOpt(12,'B')"><div class="opt-letter">B</div><div class="opt-text">L'Aéromax 6 peut fonctionner en mode pompe à chaleur jusqu'à –5°C. En dessous, la résistance d'appoint prend le relais, mais les épisodes de grand froid restent rares et de courte durée.</div></div>
+        <div class="opt" onclick="selectOpt(12,'C')"><div class="opt-letter">C</div><div class="opt-text">En hiver, le COP chute à moins de 1, rendant l'appareil moins économique qu'une résistance classique.</div></div>
+        <div class="opt" onclick="selectOpt(12,'D')"><div class="opt-letter">D</div><div class="opt-text">L'appareil est exclusivement prévu pour être installé en extérieur afin d'éviter le problème de températures basses intérieures.</div></div>
+      </div>
+      <div class="q-explication" id="exp-12">
+        <div class="exp-label">✓ Explication</div>
+        <div class="exp-text">La plage de fonctionnement de l'Aéromax 6 est de <strong>–5°C à +43°C</strong>. En dessous de –5°C, la résistance électrique d'appoint assure la continuité du service. En France, les épisodes inférieurs à –5°C sont limités (quelques nuits par an dans la plupart des régions), ce qui impacte très peu le COP moyen annuel. Le COP reste supérieur à 2 jusqu'aux alentours de 0°C — toujours bien supérieur à 1 (rendement résistance).</div>
+      </div>
+      <div class="q-footer"><button class="btn-validate" id="btn-12" onclick="validate(12,'B')" disabled>Valider ›</button></div>
+    </div>
+  </div>
+
+  <!-- ══ SCORE ══ -->
+  <div class="score-panel" id="scorePanel">
+    <div class="score-top">
+      <div class="score-title">Résultat final</div>
+      <div class="score-number" id="scoreNum">0<span class="score-denom"> / 12</span></div>
+      <div class="score-mention" id="scoreMention"></div>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-stat"><div class="score-stat-n green" id="statRight">—</div><div class="score-stat-l">Bonnes réponses</div></div>
+      <div class="score-stat"><div class="score-stat-n red" id="statWrong">—</div><div class="score-stat-l">Mauvaises réponses</div></div>
+      <div class="score-stat"><div class="score-stat-n gold" id="statPct">—</div><div class="score-stat-l">Score</div></div>
+    </div>
+    <div class="score-corrige">
+      <div class="corrige-title">Récapitulatif corrigé</div>
+      <div class="corrige-grid" id="corrigeGrid"></div>
+    </div>
+    <button class="btn-restart" onclick="restart()">↺ Recommencer le QCM</button>
+  </div>
+
+</main>
+
+<script>
+const TOTAL = 12;
+const answers = {}; // {qNum: letter}
+const correct = {
+  1:'B', 2:'B', 3:'C', 4:'B', 5:'C', 6:'B',
+  7:'B', 8:'B', 9:'B', 10:'B', 11:'C', 12:'B'
+};
+const qLabels = {
+  1:'Fonctionnement & PAC',
+  2:'COP — Coefficient de Performance',
+  3:'Fluide frigorigène R290',
+  4:'Contrainte d\'installation',
+  5:'Calcul des économies',
+  6:'Aides financières (CEE)',
+  7:'Retour sur investissement',
+  8:'Application Cozytouch',
+  9:'Cible commerciale',
+  10:'Objection — Bruit',
+  11:'Objection — Prix (TCO)',
+  12:'Objection — Performance hivernale'
+};
+
+// Init dot grid
+const dotGrid = document.getElementById('dotGrid');
+for(let i=1;i<=TOTAL;i++){
+  const d = document.createElement('div');
+  d.className='dot'; d.id='dot-'+i;
+  dotGrid.appendChild(d);
+}
+
+function selectOpt(q, letter) {
+  if(answers[q] !== undefined) return;
+  // Clear selection
+  const opts = document.querySelectorAll(`#opts-${q} .opt`);
+  opts.forEach(o=>o.classList.remove('selected'));
+  // Select
+  const idx = ['A','B','C','D'].indexOf(letter);
+  if(idx>=0) opts[idx].classList.add('selected');
+  // Enable validate
+  document.getElementById('btn-'+q).disabled = false;
+  answers[q] = letter;
+}
+
+function validate(q, correctLetter) {
+  const chosen = answers[q];
+  if(!chosen) return;
+  const opts = document.querySelectorAll(`#opts-${q} .opt`);
+  const letters = ['A','B','C','D'];
+  const isRight = chosen === correctLetter;
+
+  opts.forEach((o,i)=>{
+    o.classList.add('locked');
+    o.onclick = null;
+    const l = letters[i];
+    if(l === chosen && !isRight) o.classList.add('wrong');
+    if(l === correctLetter && !isRight) o.classList.add('reveal-correct');
+    if(l === chosen && isRight) o.classList.add('correct');
+  });
+
+  // Icon
+  const chosenIdx = letters.indexOf(chosen);
+  if(!isRight) {
+    opts[chosenIdx].querySelector('.opt-letter').innerHTML = '✕';
+  } else {
+    opts[chosenIdx].querySelector('.opt-letter').innerHTML = '✓';
+  }
+  if(!isRight) {
+    const corrIdx = letters.indexOf(correctLetter);
+    opts[corrIdx].querySelector('.opt-letter').innerHTML = '✓';
+  }
+
+  // Explication
+  const exp = document.getElementById('exp-'+q);
+  exp.classList.add('show');
+  if(!isRight) exp.classList.add('wrong-exp');
+  const lbl = exp.querySelector('.exp-label');
+  if(!isRight){ lbl.textContent='✗ Correction'; lbl.classList.add('wrong-lbl'); }
+
+  // Disable btn
+  document.getElementById('btn-'+q).disabled=true;
+
+  // Card border
+  document.getElementById('card-'+q).classList.add('answered');
+
+  // Dot
+  const dot = document.getElementById('dot-'+q);
+  dot.classList.remove('answered-dot');
+  dot.classList.add(isRight?'correct-dot':'wrong-dot');
+
+  // Store result
+  answers['result-'+q] = isRight;
+
+  updateProgress();
+  checkComplete();
+}
+
+function updateProgress() {
+  const done = Object.keys(answers).filter(k=>!k.startsWith('result')).length;
+  const pct = (done/TOTAL)*100;
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressCount').textContent = done+' / '+TOTAL;
+}
+
+function checkComplete() {
+  const done = Object.keys(answers).filter(k=>!k.startsWith('result')).length;
+  if(done===TOTAL) {
+    setTimeout(showScore, 400);
+  }
+}
+
+function showScore() {
+  let right=0;
+  for(let i=1;i<=TOTAL;i++) if(answers['result-'+i]) right++;
+  const wrong = TOTAL-right;
+  const pct = Math.round((right/TOTAL)*100);
+
+  document.getElementById('scoreNum').innerHTML = right+'<span class="score-denom"> / '+TOTAL+'</span>';
+  document.getElementById('statRight').textContent = right;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statPct').textContent = pct+'%';
+
+  let mention='', color='';
+  if(pct>=90){ mention='🏆 Excellent — Maîtrise complète du produit'; color='var(--green)'; }
+  else if(pct>=75){ mention='✅ Très bien — Bonne maîtrise commerciale'; color='#6ee7b7'; }
+  else if(pct>=60){ mention='📚 Assez bien — Quelques points à retravailler'; color='var(--gold)'; }
+  else{ mention='⚠️ Insuffisant — Revoir la fiche produit et les arguments'; color='var(--red)'; }
+  const m = document.getElementById('scoreMention');
+  m.innerHTML = `<strong style="color:${color}">${mention}</strong>`;
+
+  // Corrigé grid
+  const grid = document.getElementById('corrigeGrid');
+  grid.innerHTML='';
+  for(let i=1;i<=TOTAL;i++){
+    const ok = answers['result-'+i];
+    const div=document.createElement('div');
+    div.className='corrige-item '+(ok?'c-right':'c-wrong');
+    div.innerHTML=`
+      <div class="ci-icon">${ok?'✓':'✗'}</div>
+      <div class="ci-info">
+        <div class="ci-q">Q${i}</div>
+        <div class="ci-ans">${qLabels[i]}</div>
+      </div>`;
+    grid.appendChild(div);
+  }
+
+  document.getElementById('scorePanel').classList.add('visible');
+  document.getElementById('scorePanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function restart() {
+  for(let k in answers) delete answers[k];
+  // Reset cards
+  for(let i=1;i<=TOTAL;i++){
+    const opts=document.querySelectorAll(`#opts-${i} .opt`);
+    const letters=['A','B','C','D'];
+    opts.forEach((o,idx)=>{
+      o.className='opt';
+      o.onclick=()=>selectOpt(i,letters[idx]);
+      o.querySelector('.opt-letter').textContent=letters[idx];
+    });
+    const exp=document.getElementById('exp-'+i);
+    exp.className='q-explication';
+    const lbl=exp.querySelector('.exp-label');
+    lbl.textContent='✓ Explication'; lbl.className='exp-label';
+    document.getElementById('btn-'+i).disabled=true;
+    document.getElementById('card-'+i).classList.remove('answered');
+    document.getElementById('dot-'+i).className='dot';
+  }
+  document.getElementById('progressFill').style.width='0%';
+  document.getElementById('progressCount').textContent='0 / 12';
+  document.getElementById('scorePanel').classList.remove('visible');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
